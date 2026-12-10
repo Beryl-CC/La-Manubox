@@ -1,6 +1,5 @@
 <?php
-
-require __DIR__ . '/model/DataBase.php'; 
+require __DIR__ . '/vendor/autoload.php';
 
 use Box\DataBase\DataBase;
 
@@ -24,7 +23,24 @@ $objets = $pdo->query('SELECT * FROM objets')->fetchAll();
 
     <main>
         <section>
-            <?php var_dump($objets); ?>
+    <h1>Bibliothèque d'objets</h1>
+
+    <ul>
+        <?php foreach ($objets as $objet): ?>
+            <?php $volume = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm']; ?>
+
+            <li data-id="<?= (int) $objet['id'] ?>"
+                data-volume="<?= round($volume, 3) ?>">
+
+                <?= htmlspecialchars($objet['nom']) ?>
+                (<?= round($objet['longueur_cm']) ?> ×
+                <?= round($objet['largeur_cm']) ?> ×
+                <?= round($objet['hauteur_cm']) ?> cm)
+
+                <button type="button">Ajouter</button>
+            </li>
+        <?php endforeach; ?>
+    </ul>
         </section>
     </main>
 
