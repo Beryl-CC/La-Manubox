@@ -4,7 +4,18 @@ require __DIR__ . '/vendor/autoload.php';
 use Box\DataBase\DataBase;
 
 $pdo = DataBase::connexionPdo();
-$objets = $pdo->query('SELECT * FROM objets')->fetchAll();
+
+$objets = $pdo->query(
+    'SELECT objets.*, pieces.slug AS piece
+     FROM objets
+     JOIN pieces ON pieces.id = objets.piece_id
+     ORDER BY pieces.id, objets.nom'
+)->fetchAll();
+
+$parPiece = [];
+foreach ($objets as $objet) {
+    $parPiece[$objet['piece']][] = $objet;
+}
 
 ?>
 
@@ -25,23 +36,27 @@ $objets = $pdo->query('SELECT * FROM objets')->fetchAll();
         <section>
     <h1>Bibliothèque d'objets</h1>
 
-    <ul>
-        <?php foreach ($objets as $objet): ?>
-            <?php $volume = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm']; ?>
+    <?php foreach ($parPiece as $piece => $liste): ?>
+        <h2><?= $piece ?></h2>
 
-            <li data-id="<?= (int) $objet['id'] ?>"
-                data-volume="<?= round($volume, 3) ?>">
+        <ul>
+            <?php foreach ($liste as $objet): ?>
+                <?php $volume = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm']; ?>
 
-                <?= htmlspecialchars($objet['nom']) ?>
-                (<?= round($objet['longueur_cm']) ?> ×
-                <?= round($objet['largeur_cm']) ?> ×
-                <?= round($objet['hauteur_cm']) ?> cm)
+                <li data-id="<?= (int) $objet['id'] ?>"
+                    data-volume="<?= $volume, 3 ?>">
 
-                <button type="button">Ajouter</button>
-            </li>
-        <?php endforeach; ?>
-    </ul>
-        </section>
+                    <?= $objet['nom'] ?>
+                    (<?= $objet['longueur_cm'] ?> cm x
+                    <?= $objet['largeur_cm'] ?> cm x
+                    <?= $objet['hauteur_cm'] ?> cm)
+
+                    <button type="button">Ajouter</button>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endforeach; ?>
+</section>
     </main>
 
     <footer>
