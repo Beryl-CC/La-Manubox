@@ -1,9 +1,11 @@
 <?php
 
-namespace Box\Database;
+namespace Box\DataBase;
 use PDO;
 
-function connexionPdo() : PDO
+class DataBase {
+
+    public static function connexionPdo() : PDO
     {
         $pdo = new PDO('sqlite:' . __DIR__ . '/database.sqlite', null, null, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -12,3 +14,5 @@ function connexionPdo() : PDO
 
         return $pdo;
     }
+
+}
