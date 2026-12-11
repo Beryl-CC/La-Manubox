@@ -84,7 +84,36 @@ INSERT INTO objets (id, piece_id, nom, longueur_cm, largeur_cm, hauteur_cm) VALU
 (7,  1, 'lampe', 25, 25, 45),
 (8,  2, 'lit', 200, 150, 45),
 (9,  2, 'table de nuit', 35, 40, 50),
-(10, 5, 'bureau', 120, 60, 75);
+(10, 5, 'bureau', 120, 60, 75),
+-- Salon (+4)
+(11, 1, 'fauteuil',          85,  85,  90),
+(12, 1, 'table basse',      100,  55,  45),
+(13, 1, 'meuble TV',        150,  40,  50),
+(14, 1, 'bibliothèque',      80,  30, 190),
+
+-- Chambre (+3)
+(15, 2, 'commode',          100,  45,  85),
+(16, 2, 'matelas 140x190',  190, 140,  25),
+(17, 2, 'lit simple',       190,  90,  50),
+
+-- Cuisine (+3)
+(18, 3, 'lave-linge',        60,  60,  85),
+(19, 3, 'micro-ondes',       50,  40,  30),
+(20, 3, 'buffet',           120,  40,  90),
+
+-- Cartons (+5)
+(21, 4, 'grand carton',      60,  40,  60),
+(22, 4, 'carton livres',     40,  30,  30),
+(23, 4, 'carton penderie',   55,  50, 110),
+(24, 4, 'carton vaisselle',  40,  40,  40),
+(25, 4, 'petit carton',      30,  20,  20),
+
+-- Bureau (+5)
+(26, 5, 'chaise de bureau',  60,  60, 100),
+(27, 5, 'caisson',           40,  55,  60),
+(28, 5, 'étagère',          100,  40, 180),
+(29, 5, 'écran',             60,  20,  45),
+(30, 5, 'imprimante',        45,  40,  25);
 
 
 INSERT INTO box (id, nom, capacite_m3, prix_mensuel) VALUES
