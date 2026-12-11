@@ -59,7 +59,7 @@ foreach ($objets as $objet) {
 </section>
 
 <section class="chargement">
-    <h2>Votre chargement</h2>
+    <h2>Chargement</h2>
 
     <ul data-liste></ul>
     <p data-vide>Glissez vos objets ici.</p>
@@ -71,6 +71,31 @@ foreach ($objets as $objet) {
     <p>volume total : <strong data-volume-total>0</strong> m³</p>
     <p>box recommandé : <strong data-box-nom>-</strong></p>
     <p>prix : <strong data-box-prix>-</strong> € / mois</p>
+</section>
+
+<section class="devis">
+    <h2>Demande de devis</h2>
+
+    <form method="post" action="devis.php">
+        <input type="hidden" name="objets" data-objets value="[]">
+
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="telephone">Téléphone</label>
+        <input type="tel" id="telephone" name="telephone">
+
+        <label for="date_debut">Date de début</label>
+        <input type="date" id="date_debut" name="date_debut" required>
+
+        <label for="duree_mois">Durée estimée (en mois)</label>
+        <input type="number" id="duree_mois" name="duree_mois" min="1" max="60" value="3" required>
+
+        <button type="submit">Envoyer ma demande</button>
+    </form>
 </section>
     </main>
 
