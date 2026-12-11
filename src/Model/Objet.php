@@ -19,7 +19,7 @@ class Objet
         $stmt = $this->pdo->prepare('SELECT * FROM objets WHERE id = :id');
         $stmt->execute([':id' => $id]);
 
-        $objet = $stmt->fetch();
+        $objet = $stmt->fetch(PDO::FETCH_ASSOC);
 
         return $objet;
     }
@@ -33,11 +33,11 @@ class Objet
         ORDER BY pieces.id, objets.nom'
         );
         
-        $objets = $stmt->fetchAll();
+        $objets = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         $parPiece = [];
-        foreach ($objets as $o) {
-        $parPiece[$o['piece']][] = $o;
+        foreach ($objets as $objet) {
+        $parPiece[$objet['piece']][] = $objet;
         }
 
         return $parPiece;
