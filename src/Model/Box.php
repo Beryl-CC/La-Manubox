@@ -13,4 +13,19 @@ class Box
     {
         $this->pdo = DataBase::connexionPdo();
     }
+
+    public function getBoxVolume(float $volume): array
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT * FROM box
+            WHERE capacite_m3 >= :volume
+            ORDER BY capacite_m3 ASC
+            LIMIT 1'
+        );
+        $stmt->execute([':volume' => $volume]);
+
+        $box = $stmt->fetch();
+
+        return $box;
+    }
 }
