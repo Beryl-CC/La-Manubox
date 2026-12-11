@@ -19,7 +19,7 @@ $parPiece = $objet->getAllObjetByPiece();
 </head>
 <body>
     <header class="header-site">
-        <a href="/templates/default.php"> <img src="" alt="Logo de mon site"> </a>
+        <a href="/"> <img src="" alt="La Manubox"> </a>
     </header>
 
     <main>
@@ -31,10 +31,10 @@ $parPiece = $objet->getAllObjetByPiece();
 
         <ul>
             <?php foreach ($liste as $objet): ?>
-                <?php $volume = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm']; ?>
+                <?php $volume = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm'] / 1000000; ?>
 
                 <li data-id="<?= (int) $objet['id'] ?>"
-                    data-volume="<?= $volume, 3 ?>">
+                    data-volume="<?= round($volume, 3) ?>">
 
                     <?= $objet['nom'] ?>
                     (<?= $objet['longueur_cm'] ?> cm x
