@@ -19,7 +19,7 @@ class Objet
         $stmt = $this->pdo->prepare('SELECT * FROM objets WHERE id = :id');
         $stmt->execute([':id' => $id]);
 
-        $objet = $stmt->fetch(PDO::FETCH_ASSOC);
+        $objet = $stmt->fetch();
 
         return $objet;
     }
@@ -27,17 +27,15 @@ class Objet
     public function getAllObjetByPiece(): array
     {
         $stmt = $this->pdo->query(
-        'SELECT objets.*, pieces.slug AS piece
-        FROM objets
-        JOIN pieces ON pieces.id = objets.piece_id
-        ORDER BY pieces.id, objets.nom'
+            'SELECT objets.*, pieces.slug AS piece
+             FROM objets
+             JOIN pieces ON pieces.id = objets.piece_id
+             ORDER BY pieces.id, objets.nom'
         );
-        
-        $objets = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         $parPiece = [];
-        foreach ($objets as $objet) {
-        $parPiece[$objet['piece']][] = $objet;
+        foreach ($stmt->fetchAll() as $objet) {
+            $parPiece[$objet['piece']][] = $objet;
         }
 
         return $parPiece;
