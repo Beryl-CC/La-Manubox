@@ -2,6 +2,15 @@
 
 namespace Box\Model;
 
-class Calculate {
+use Box\DataBase\DataBase;
+use PDO;
 
+class Calculate
+{
+    private PDO $pdo;
+
+    public function __construct()
+    {
+        $this->pdo = DataBase::connexionPdo();
+    }
 }
