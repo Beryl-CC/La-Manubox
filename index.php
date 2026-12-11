@@ -19,7 +19,7 @@ $parPiece = $objet->getAllObjetByPiece();
 </head>
 <body>
     <header class="header-site">
-        <a href="/"> <img src="" alt="La Manubox"> </a>
+        <a href="/"> <img src="/assets/img/LamanuBoxLogo.svgz" alt="La Manubox"> </a>
     </header>
 
     <main>
