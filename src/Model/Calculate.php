@@ -22,4 +22,16 @@ class Calculate
         $calculate = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm'] ;
        return $calculate * $quantite;
     }
+
+    public function getVolumeBrut(array $lignes): float
+    {
+        $total = 0.0;
+
+        foreach ($lignes as $ligne)
+        {
+            $total += $this->getVolume($ligne);
+        }
+
+        return $total;
+    }
 }
