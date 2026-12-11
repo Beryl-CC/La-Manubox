@@ -23,7 +23,7 @@ class Calculate
         return $calculate * $quantite;
     }
 
-    public function getVolumeBrut(array $lignes): float
+    public function getExactVolume(array $lignes): float
     {
         $total = 0.0;
         foreach ($lignes as $ligne)
@@ -31,5 +31,10 @@ class Calculate
             $total += $this->getVolume($ligne);
         }
         return $total;
+    }
+
+    public function getVolumeCoef(array $lignes): float
+    {
+        return round($this->getExactVolume($lignes) * $this->coefficient, 2);
     }
 }
