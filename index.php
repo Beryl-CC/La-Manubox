@@ -7,8 +7,8 @@ $objet = new Objet();
 
 $objets = $objet->getAllObjetByPiece();
 $parPiece = [];
-foreach ($objets as $objet) {
-    $parPiece[$objet['piece']][] = $objet;
+foreach ($objets as $o) {
+    $parPiece[$o['piece']][] = $o;
 }
 
 
