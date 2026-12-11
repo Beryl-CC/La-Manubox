@@ -1,25 +1,15 @@
 <?php
 require __DIR__ . '/vendor/autoload.php';
 
-use Box\DataBase\DataBase;
 use Box\Model\Objet;
 
-$pdo = DataBase::connexionPdo();
+$objet = new Objet();
 
-$objets = $pdo->query(
-    'SELECT objets.*, pieces.slug AS piece
-     FROM objets
-     JOIN pieces ON pieces.id = objets.piece_id
-     ORDER BY pieces.id, objets.nom'
-)->fetchAll();
-
+$objets = $objet->getAllObjetByPiece();
 $parPiece = [];
 foreach ($objets as $objet) {
     $parPiece[$objet['piece']][] = $objet;
 }
-
-$objet = new Objet();
-var_dump($objet->getObjetId(1));
 
 
 ?>
