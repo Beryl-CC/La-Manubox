@@ -2,10 +2,20 @@
 require __DIR__ . '/vendor/autoload.php';
 
 use Box\Model\Objet;
+use Box\Model\Calculate;
 
 $objet = new Objet();
 
 $parPiece = $objet->getAllObjetByPiece();
+
+$calcul = new Calculate();
+$lignes = [
+    ['id' => 1, 'quantite' => 20],
+    ['id' => 8, 'quantite' => 1],
+];
+
+var_dump($calcul->getExactVolume($lignes)); // 1.035 (ou 1.0350000000000001)
+var_dump($calcul->getVolumeCoef($lignes)); // 1.35
 
 ?>
 

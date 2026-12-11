@@ -19,7 +19,7 @@ class Calculate
     {
         $quantite = filter_var($ligne['quantite']);
         $objet = $this->objet->getObjetId($ligne['id']);
-        $calculate = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm'] ;
+        $calculate = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm'] / 1000000;
         return $calculate * $quantite;
     }
 

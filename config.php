@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'coeff' => 1.3,
+    'coefficient' => 1.3,
 ];
