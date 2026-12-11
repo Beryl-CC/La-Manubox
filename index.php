@@ -64,6 +64,14 @@ foreach ($objets as $objet) {
     <ul data-liste></ul>
     <p data-vide>Glissez vos objets ici.</p>
 </section>
+
+<section class="resultat">
+    <h2>Votre box</h2>
+
+    <p>volume total : <strong data-volume-total>0</strong> m³</p>
+    <p>box recommandé : <strong data-box-nom>-</strong></p>
+    <p>prix : <strong data-box-prix>-</strong> € / mois</p>
+</section>
     </main>
 
     <footer>
