@@ -19,7 +19,7 @@ class Objet
         $stmt = $this->pdo->prepare('SELECT * FROM objets WHERE id = :id');
         $stmt->execute([':id' => $id]);
 
-        $objet = $stmt->fetch(PDO::FETCH_ASSOC);
+        $objet = $stmt->fetch();
 
         return $objet;
     }
@@ -35,6 +35,11 @@ class Objet
         
         $objets = $stmt->fetchAll();
 
-        return $objets;
+        $parPiece = [];
+        foreach ($objets as $o) {
+        $parPiece[$o['piece']][] = $o;
+        }
+
+        return $parPiece;
     }
 }

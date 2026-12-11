@@ -5,12 +5,7 @@ use Box\Model\Objet;
 
 $objet = new Objet();
 
-$objets = $objet->getAllObjetByPiece();
-$parPiece = [];
-foreach ($objets as $o) {
-    $parPiece[$o['piece']][] = $o;
-}
-
+$parPiece = $objet->getAllObjetByPiece();
 
 ?>
 
