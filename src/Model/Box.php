@@ -28,4 +28,11 @@ class Box
 
         return $box;
     }
+
+    public function getAllBox(): array
+    {
+        $stmt = $this->pdo->query('SELECT * FROM box ORDER BY capacite_m3 ASC');
+
+        return $stmt->fetchAll();
+    }
 }
