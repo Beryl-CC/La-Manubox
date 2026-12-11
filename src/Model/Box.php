@@ -35,4 +35,14 @@ class Box
 
         return $stmt->fetchAll();
     }
+
+    public function getBoxId(int $id): array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM box WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+
+        $box = $stmt->fetch();
+
+        return $box;
+    }
 }
