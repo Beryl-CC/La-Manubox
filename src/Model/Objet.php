@@ -23,4 +23,18 @@ class Objet
 
         return $objet;
     }
+
+    public function getAllObjetByPiece(): array
+    {
+        $stmt = $this->pdo->query(
+        'SELECT objets.*, pieces.slug AS piece
+        FROM objets
+        JOIN pieces ON pieces.id = objets.piece_id
+        ORDER BY pieces.id, objets.nom'
+        );
+        
+        $objets = $stmt->fetchAll();
+
+        return $objets;
+    }
 }

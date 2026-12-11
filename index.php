@@ -2,6 +2,7 @@
 require __DIR__ . '/vendor/autoload.php';
 
 use Box\DataBase\DataBase;
+use Box\Model\Objet;
 
 $pdo = DataBase::connexionPdo();
 
@@ -16,6 +17,10 @@ $parPiece = [];
 foreach ($objets as $objet) {
     $parPiece[$objet['piece']][] = $objet;
 }
+
+$objet = new Objet();
+var_dump($objet->getObjetId(1));
+
 
 ?>
 
