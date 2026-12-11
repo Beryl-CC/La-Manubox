@@ -57,6 +57,13 @@ foreach ($objets as $objet) {
         </ul>
     <?php endforeach; ?>
 </section>
+
+<section class="chargement">
+    <h2>Votre chargement</h2>
+
+    <ul data-liste></ul>
+    <p data-vide>Glissez vos objets ici.</p>
+</section>
     </main>
 
     <footer>
