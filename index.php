@@ -1,21 +1,12 @@
 <?php
 require __DIR__ . '/vendor/autoload.php';
 
-use Box\DataBase\DataBase;
+use Box\Model\Objet;
+use Box\Model\Calculate;
 
-$pdo = DataBase::connexionPdo();
+$objet = new Objet();
 
-$objets = $pdo->query(
-    'SELECT objets.*, pieces.slug AS piece
-     FROM objets
-     JOIN pieces ON pieces.id = objets.piece_id
-     ORDER BY pieces.id, objets.nom'
-)->fetchAll();
-
-$parPiece = [];
-foreach ($objets as $objet) {
-    $parPiece[$objet['piece']][] = $objet;
-}
+$parPiece = $objet->getAllObjetByPiece();
 
 ?>
 
@@ -29,7 +20,7 @@ foreach ($objets as $objet) {
 </head>
 <body>
     <header class="header-site">
-        <a href="/templates/default.php"> <img src="" alt="Logo de mon site"> </a>
+        <a href="/"> <img src="/assets/img/LamanuBoxLogo.svgz" alt="La Manubox"> </a>
     </header>
 
     <main>
@@ -41,10 +32,11 @@ foreach ($objets as $objet) {
 
         <ul>
             <?php foreach ($liste as $objet): ?>
-                <?php $volume = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm']; ?>
+                <?php $volume = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm'] / 1000000; ?>
 
                 <li data-id="<?= (int) $objet['id'] ?>"
-                    data-volume="<?= $volume, 3 ?>">
+                    data-nom="<?= htmlspecialchars($objet['nom']) ?>"
+                    data-volume="<?= round($volume, 3) ?>">
 
                     <?= $objet['nom'] ?>
                     (<?= $objet['longueur_cm'] ?> cm x
@@ -102,5 +94,7 @@ foreach ($objets as $objet) {
     <footer>
 
     </footer>
+
+<script src="/assets/js/config.js"></script>
 </body>
 </html>

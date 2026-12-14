@@ -133,7 +133,7 @@ INSERT INTO devis (id, nom, email, telephone, date_debut, duree_mois, volume, bo
 INSERT INTO devis_objets (devis_id, objet_id, quantite, nom, longueur_cm, largeur_cm, hauteur_cm) VALUES
 -- Devis 1 : Sophie
 (1, 3,  1, 'canapé',        200, 90, 85),
-(1, 8,  1, 'lit',           200, 50, 45),
+(1, 8,  1, 'lit',           200, 150, 45),
 (1, 5,  1, 'armoire',       55, 100, 200),
 (1, 1, 20, 'carton',        50, 30, 30),
 (1, 6,  1, 'table',         160, 90, 75),
