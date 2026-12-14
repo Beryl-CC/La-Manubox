@@ -45,6 +45,7 @@ var_dump($calcul->getVolumeCoef($lignes)); // 1.35
                 <?php $volume = $objet['longueur_cm'] * $objet['largeur_cm'] * $objet['hauteur_cm'] / 1000000; ?>
 
                 <li data-id="<?= (int) $objet['id'] ?>"
+                    data-nom="<?= htmlspecialchars($objet['nom']) ?>"
                     data-volume="<?= round($volume, 3) ?>">
 
                     <?= $objet['nom'] ?>
