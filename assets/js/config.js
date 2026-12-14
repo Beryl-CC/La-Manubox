@@ -12,8 +12,9 @@ document.querySelectorAll('li[data-id] button').forEach(bouton => {
 
         document.querySelector('[data-objets]').value = JSON.stringify(lignes);
 
-        const reponse = await fetch('/api.php', {
+        const reponse = await fetch('/reelTime.php', {
             method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ lignes })
         });
         const resultat = await reponse.json();

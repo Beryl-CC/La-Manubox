@@ -26,7 +26,6 @@ var_dump($calcul->getVolumeCoef($lignes)); // 1.35
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Manubox</title>
     <link rel="stylesheet" href="/assets/css/main.css">
-    <script src="/assets/js/configurateur.js"></script>
 </head>
 <body>
     <header class="header-site">
@@ -104,5 +103,7 @@ var_dump($calcul->getVolumeCoef($lignes)); // 1.35
     <footer>
 
     </footer>
+
+<script src="/assets/js/config.js"></script>
 </body>
 </html>
