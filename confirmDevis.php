@@ -62,7 +62,9 @@ if ($dureeMois < 1 || $dureeMois > 60) {
     die('La durée doit être comprise entre 1 et 60 mois.');
 }
 
-if (!is_array($objetsJson) || count($objetsJson) === 0) {
+$lignes = json_decode($objetsJson, true);
+
+if (!is_array($lignes) || count($lignes) === 0) {
     die('Ajoutez au moins un objet.');
 }
 
