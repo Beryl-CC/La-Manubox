@@ -76,6 +76,7 @@ $parPiece = $objet->getAllObjetByPiece();
     <h2>Demande de devis</h2>
 
     <form method="post" action="devis.php">
+        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
         <input type="hidden" name="objets" data-objets value="[]">
 
         <label for="nom">Nom</label>
