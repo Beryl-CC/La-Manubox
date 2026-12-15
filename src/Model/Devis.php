@@ -78,9 +78,9 @@ class Devis
                 'SELECT devis.*, box.nom AS box_nom
                 FROM devis
                 LEFT JOIN box ON box.id = devis.box_id
-                WHERE devis.id = :id'
+                WHERE devis.id = :devis_id'
                 );
-        $stmt->execute([':id' => $id]);
+        $stmt->execute([':devis_id' => $id]);
 
         $devis = $stmt->fetch();
 
@@ -92,9 +92,9 @@ class Devis
         $stmt = $this->pdo->prepare(
                 'SELECT nom, quantite
                 FROM devis_objets
-                WHERE devis_id = :id'
+                WHERE devis_id = :devis_id'
                 );
-        $stmt->execute([':id' => $id]);
+        $stmt->execute([':devis_id' => $id]);
 
         return $stmt->fetchAll();
     }
