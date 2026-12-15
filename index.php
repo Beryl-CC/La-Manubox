@@ -1,4 +1,11 @@
 <?php
+
+session_start();
+
+if (!isset($_SESSION['csrf'])) {
+    $_SESSION['csrf'] = bin2hex(random_bytes(32));
+}
+
 require __DIR__ . '/vendor/autoload.php';
 
 use Box\Model\Objet;
@@ -68,7 +75,8 @@ $parPiece = $objet->getAllObjetByPiece();
 <section class="devis">
     <h2>Demande de devis</h2>
 
-    <form method="post" action="devis.php">
+    <form method="post" action="confirmDevis.php">
+        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
         <input type="hidden" name="objets" data-objets value="[]">
 
         <label for="nom">Nom</label>
