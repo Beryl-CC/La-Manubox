@@ -87,4 +87,16 @@ class Devis
         return $devis;
     }
 
+    public function getLignesDevis(int $id): array
+    {
+        $stmt = $this->pdo->prepare(
+                'SELECT nom, quantite
+                FROM devis_objets
+                WHERE devis_id = :id'
+                );
+        $stmt->execute([':id' => $id]);
+
+        return $stmt->fetchAll();
+    }
+
 }
