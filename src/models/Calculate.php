@@ -1,6 +1,6 @@
 <?php
 
-namespace Box\Model;
+namespace Box\Models;
 
 class Calculate
 {

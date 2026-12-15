@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/vendor/autoload.php';
 
-use Box\Model\Devis;
+use Box\Models\Devis;
 
 $id = (int) $_GET['id'];
 

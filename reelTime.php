@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/vendor/autoload.php';
 
-use Box\Model\Calculate;
-use Box\Model\Box;
+use Box\Models\Calculate;
+use Box\Models\Box;
 
 header('Content-Type: application/json');
 

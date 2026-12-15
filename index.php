@@ -8,8 +8,7 @@ if (!isset($_SESSION['csrf'])) {
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Box\Model\Objet;
-use Box\Model\Calculate;
+use Box\Models\Objet;
 
 $objet = new Objet();
 

@@ -3,7 +3,7 @@ session_start();
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Box\Model\Devis;
+use Box\Models\Devis;
 
 
 if (!isset($_POST['csrf']) || !isset($_SESSION['csrf'])) {
