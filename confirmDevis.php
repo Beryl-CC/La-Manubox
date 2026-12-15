@@ -46,7 +46,25 @@ if (isset($_POST['objets'])) {
     $objetsJson = $_POST['objets'];
 }
 
+if ($nom === '') {
+    die('Le nom est obligatoire.');
+}
 
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    die("L'email n'est pas valide.");
+}
+
+if ($dateDebut < date('Y-m-d')) {
+    die('La date de début est invalide ou dans le passé.');
+}
+
+if ($dureeMois < 1 || $dureeMois > 60) {
+    die('La durée doit être comprise entre 1 et 60 mois.');
+}
+
+if (!is_array($objetsJson) || count($objetsJson) === 0) {
+    die('Ajoutez au moins un objet.');
+}
 
 ?>
 
