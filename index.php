@@ -8,11 +8,6 @@ if (!isset($_SESSION['csrf'])) {
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Box\Models\Objet;
-
-$objet = new Objet();
-
-$parPiece = $objet->getAllObjetByPiece();
 
 ?>
 
