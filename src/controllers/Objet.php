@@ -2,6 +2,7 @@
 
 namespace Box\Controllers;
 use Box\Models\Objets;
+use Box\Utils\ViewsUtil;
 
 class Objet{
 
@@ -12,9 +13,12 @@ class Objet{
         $this->objetsModel = new Objets();   
     }
 
-    public function pieces_crtl(){
+    public function pieces_crtl()
+    {
 
     $parPiece = $this->objetsModel->getAllObjetByPiece();
+
+    ViewsUtil::renderView('authors/author', compact('parPiece'));
 
     }
 
