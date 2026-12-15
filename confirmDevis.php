@@ -68,5 +68,19 @@ if (!is_array($lignes) || count($lignes) === 0) {
     die('Ajoutez au moins un objet.');
 }
 
+$client = [
+    'nom'        => $nom,
+    'email'      => $email,
+    'telephone'  => $telephone,
+    'date_debut' => $dateDebut,
+    'duree_mois' => (int) $dureeMois,
+];
+
+$devis = new Devis();
+$devisId = $devis->creerDevis($client, $lignes);
+
+header('Location: merci.php?id=' . $devisId);
+exit;
+
 ?>
 
