@@ -13,7 +13,7 @@ class Objet{
         $this->objetsModel = new Objets();   
     }
 
-    public function pieces_crtl()
+    public function piecesCrtl()
     {
 
     $parPiece = $this->objetsModel->getAllObjetByPiece();

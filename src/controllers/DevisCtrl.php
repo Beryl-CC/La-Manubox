@@ -14,7 +14,7 @@ class DevisCtrl
         $this->devisModel = new Devis();
     }
 
-    public function devis_confirm_ctrl()
+    public function devisConfirmCtrl()
     {
         if (!isset($_POST['csrf']) || !isset($_SESSION['csrf'])) {
             http_response_code(403);
@@ -88,7 +88,13 @@ class DevisCtrl
 
         $devisId = $this->devisModel->creerDevis($client, $lignes);
 
-        ViewsUtil::renderView('devis/merci', compact('devisId'));
+        $id = (int) $_GET['id'];
+
+        $devis = $this->devisModel->getDevisId($id);
+
+        $lignes = $this->devisModel->getLignesDevis($id);
+
+        ViewsUtil::renderView('devis/merci', compact('devisId', 'id', 'devis', 'lignes'));
         exit;
     }
 }
