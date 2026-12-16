@@ -8,12 +8,7 @@ if (!isset($_SESSION['csrf'])) {
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Box\Model\Objet;
-use Box\Model\Calculate;
-
-$objet = new Objet();
-
-$parPiece = $objet->getAllObjetByPiece();
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
 ?>
 

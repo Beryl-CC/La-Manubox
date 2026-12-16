@@ -1,11 +1,11 @@
 <?php
 
-namespace Box\Model;
+namespace Box\Models;
 
 use Box\DataBase\DataBase;
 use PDO;
 
-class Objet
+class Objets
 {
     private PDO $pdo;
 

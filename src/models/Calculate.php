@@ -1,15 +1,15 @@
 <?php
 
-namespace Box\Model;
+namespace Box\Models;
 
 class Calculate
 {
-    private Objet $objet;
+    private Objets $objet;
     private float $coefficient;
 
     public function __construct()
     {
-        $this->objet = new Objet();
+        $this->objet = new Objets();
 
         $config = require __DIR__ . '/../../config.php';
         $this->coefficient = $config['coefficient'];
