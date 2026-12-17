@@ -18,7 +18,7 @@ class Objet{
 
     $parPiece = $this->objetsModel->getAllObjetByPiece();
 
-    ViewsUtil::renderView('objets/objet', compact('parPiece'));
+    ViewsUtil::renderView('objets/objets', compact('parPiece'));
 
     }
 
