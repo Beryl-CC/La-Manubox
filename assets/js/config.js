@@ -12,7 +12,7 @@ document.querySelectorAll('li[data-id] button').forEach(bouton => {
 
         document.querySelector('[data-objets]').value = JSON.stringify(lignes);
 
-        const reponse = await fetch('/src/', {
+        const reponse = await fetch('/index.php?page=calcul', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ lignes })
