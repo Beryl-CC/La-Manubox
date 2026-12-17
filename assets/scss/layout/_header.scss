@@ -1,0 +1,22 @@
+@use '../asbtracts/variables' as *;
+@use '../asbtracts/mixins' as *;
+
+.site-header {
+    padding: 16px 32px;
+    border-bottom:1px solid $bordure;
+
+    @include mobile {
+        padding: 14px 20px;
+    }
+
+    &__lien {
+        display: inline-block;
+    }
+
+    &__logo {
+        display: block;
+        height: 32px;
+        width: auto;
+
+    }
+}
