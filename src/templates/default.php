@@ -15,8 +15,8 @@
         </a>
     </header>
 
-    <main>
-
+     <main>
+        <?= $main ?>
     </main>
 
     <footer class="footer-site">
