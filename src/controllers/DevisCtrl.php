@@ -94,11 +94,6 @@ class DevisCtrl
 
     public function merciCtrl()
     {
-        if (!isset($_GET['id']) || !ctype_digit($_GET['id'])) {
-            http_response_code(400);
-            die('Identifiant de devis invalide.');
-        }
-
         $id = (int) $_GET['id'];
 
         $devis = $this->devisModel->getDevisId($id);

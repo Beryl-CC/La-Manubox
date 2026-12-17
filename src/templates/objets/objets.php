@@ -1,4 +1,3 @@
-    <main>
         <section>
             <h1>Bibliothèque d'objets</h1>
 
@@ -58,4 +57,3 @@
                 <button type="submit">Envoyer ma demande</button>
             </form>
         </section>
-    </main>

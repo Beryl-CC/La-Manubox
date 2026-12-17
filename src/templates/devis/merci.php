@@ -9,9 +9,9 @@ $devisModel = new Devis();
 $devis = $devisModel->getDevisId($id);
 
 $lignes = $devisModel->getLignesDevis($id);
+
 ?>
 
-<main>
     <h1>Merci <?= htmlspecialchars($devis['nom']) ?> !</h1>
     <p>Votre demande de devis n°<?= (int) $devis['id'] ?> a bien été enregistrée.</p>
 
@@ -37,4 +37,3 @@ $lignes = $devisModel->getLignesDevis($id);
     </ul>
 
     <p><a href="index.php">Retour à l'acceuil</a></p>
-</main>
