@@ -14,11 +14,15 @@ if (!isset($_SESSION['csrf'])) {
     $_SESSION['csrf'] = bin2hex(random_bytes(32));
 }
 
+$calculModel = new Calculates();
+$devisModel = new DevisCtrl();
+$objetModel = new Objet();
+
 $page = $_GET['page'] ?? '';
 
 match ($page) {
-    'calcul' => (new Calculates())->calculCtrl(),
-    'devis'  => (new DevisCtrl())->devisConfirmCtrl(),
-    'merci'  => (new DevisCtrl())->merciCtrl(),
-    default  => (new Objet())->piecesCrtl(),
+    'calcul' => $calculModel->calculCtrl(),
+    'devis'  => $devisModel->devisConfirmCtrl(),
+    'merci'  => $devisModel->merciCtrl(),
+    default  => $objetModel->piecesCrtl(),
 };
