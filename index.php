@@ -52,13 +52,6 @@ define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
     <?php endforeach; ?>
 </section>
 
-<section class="chargement">
-    <h2>Chargement</h2>
-
-    <ul data-liste></ul>
-    <p data-vide>Glissez vos objets ici.</p>
-</section>
-
 <section class="resultat">
     <h2>Votre box</h2>
 
