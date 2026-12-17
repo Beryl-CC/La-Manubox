@@ -1,4 +1,3 @@
-    <main>
         <section>
             <h1>Bibliothèque d'objets</h1>
 
@@ -18,7 +17,10 @@
                             <?= $objet['largeur_cm'] ?> cm x
                             <?= $objet['hauteur_cm'] ?> cm)
 
-                            <button type="button">Ajouter</button>
+                            <span data-compteur>x 0</span>
+                            <button type="button" data-action="supprimer">Supprimer</button>
+                            <button type="button" data-action="ajouter">Ajouter</button>
+
                         </li>
                     <?php endforeach; ?>
                 </ul>
@@ -36,7 +38,7 @@
         <section class="devis">
             <h2>Demande de devis</h2>
 
-            <form method="post" action="confirmDevis.php">
+            <form method="post" action="index.php?page=devis">
                 <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
                 <input type="hidden" name="objets" data-objets value="[]">
 
@@ -58,4 +60,3 @@
                 <button type="submit">Envoyer ma demande</button>
             </form>
         </section>
-    </main>

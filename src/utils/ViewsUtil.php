@@ -8,9 +8,9 @@ class ViewsUtil {
     {
         extract($data);
         ob_start();
-        require_once DOCUMENT_ROOT . '/templates/' . $template . '.php';
+        require DOCUMENT_ROOT . '/templates/' . $template . '.php';
         $main = ob_get_clean();
-        require_once DOCUMENT_ROOT . '/templates/default.php';
+        require DOCUMENT_ROOT . '/templates/default.php';
     }
 
 }

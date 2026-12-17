@@ -88,13 +88,17 @@ class DevisCtrl
 
         $devisId = $this->devisModel->creerDevis($client, $lignes);
 
+        header('Location: index.php?page=merci&id=' . $devisId);
+        exit;
+    }
+
+    public function merciCtrl()
+    {
         $id = (int) $_GET['id'];
 
         $devis = $this->devisModel->getDevisId($id);
-
         $lignes = $this->devisModel->getLignesDevis($id);
 
-        ViewsUtil::renderView('devis/merci', compact('devisId', 'id', 'devis', 'lignes'));
-        exit;
+        ViewsUtil::renderView('devis/merci', compact('devis', 'lignes'));
     }
 }
