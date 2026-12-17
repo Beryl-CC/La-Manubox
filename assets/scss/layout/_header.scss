@@ -1,5 +1,5 @@
-@use '../asbtracts/variables' as *;
-@use '../asbtracts/mixins' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
 
 .site-header {
     padding: 16px 32px;
@@ -15,7 +15,7 @@
 
     &__logo {
         display: block;
-        height: 32px;
+        height: 42px;
         width: auto;
 
     }

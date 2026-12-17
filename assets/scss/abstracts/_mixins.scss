@@ -23,13 +23,14 @@
         filter: brightness(0.95);
     }
 
-    @mixin pastille {
-        display: inline-block;
-        padding: 4px 12px;
-        border-radius: $rayon-pilule;
-        background: $jaune;
-        color: $noir;
-        font-size: 13px;
-        font-weight: 700;
-    }
+}
+
+@mixin pastille {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: $rayon-pilule;
+    background: $jaune;
+    color: $noir;
+    font-size: 13px;
+    font-weight: 700;
 }
