@@ -18,12 +18,12 @@ class DevisCtrl
     {
         if (!isset($_POST['csrf']) || !isset($_SESSION['csrf'])) {
             http_response_code(403);
-            die('Requête invalide.');
+            die('Requête invalide');
         }
 
         if (!hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
             http_response_code(403);
-            die('Requête invalide.');
+            die('Requête invalide');
         }
 
         $nom = '';
@@ -57,31 +57,31 @@ class DevisCtrl
         }
 
         if ($nom === '') {
-            die('Le nom est obligatoire.');
+            die('Le nom est obligatoire');
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            die("L'email n'est pas valide.");
+            die("L'email n'est pas valide");
         }
 
         if ($dateDebut < date('Y-m-d')) {
-            die('La date de début est invalide ou dans le passé.');
+            die('La date de début est invalide ou dans le passé');
         }
 
         if ($dureeMois < 1 || $dureeMois > 60) {
-            die('La durée doit être comprise entre 1 et 60 mois.');
+            die('La durée doit être comprise entre 1 et 60 mois');
         }
 
         $lignes = json_decode($objetsJson, true);
 
         if (!is_array($lignes) || count($lignes) === 0) {
-            die('Ajoutez au moins un objet.');
+            die('Ajoutez au moins un objet');
         }
 
         $client = [
-            'nom'        => $nom,
-            'email'      => $email,
-            'telephone'  => $telephone,
+            'nom' => $nom,
+            'email' => $email,
+            'telephone' => $telephone,
             'date_debut' => $dateDebut,
             'duree_mois' => (int) $dureeMois,
         ];
