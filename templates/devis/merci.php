@@ -1,25 +1,76 @@
-    <h1>Merci <?= htmlspecialchars($devis['nom']) ?> !</h1>
-    <p>Votre demande de devis n°<?= (int) $devis['id'] ?> a bien été enregistrée.</p>
+<?php
+    $dateDebut = DateTime::createFromFormat('Y-m-d', $devis['date_debut']);
+    $dateAffichee = $dateDebut ? $dateDebut->format('d/m/Y') : $devis['date_debut'];
+    $volumeAffiche = rtrim(rtrim(number_format((float) $devis['volume'], 2, ',', ''), '0'), ',');
+    $prixAffiche = $devis['prix_mensuel_devis'] !== null
+        ? rtrim(rtrim(number_format((float) $devis['prix_mensuel_devis'], 2, ',', ''), '0'), ',')
+        : null;
+?>
 
-    <h2>Récapitulatif</h2>
-    <ul>
-        <li>Début : <?= htmlspecialchars($devis['date_debut']) ?></li>
-        <li>Durée : <?= (int) $devis['duree_mois'] ?> mois</li>
-        <li>Volume estimé : <?= htmlspecialchars($devis['volume']) ?> m³</li>
+<section class="merci" aria-labelledby="merci-titre">
+    <header class="merci__entete">
+        <h1 class="merci__titre" id="merci-titre">Merci <?= htmlspecialchars($devis['nom']) ?> !</h1>
+        <p class="merci__intro">
+            Votre demande de devis n°<strong><?= (int) $devis['id'] ?></strong> a bien été enregistrée.
+        </p>
+    </header>
 
-        <?php if ($devis['box_id'] === null): ?>
-            <li>Box : plus de 20 m³, nous vous contacterons directement.</li>
-        <?php else: ?>
-            <li>Box recommandée : <?= htmlspecialchars($devis['box_nom']) ?></li>
-            <li>Prix : <?= htmlspecialchars($devis['prix_mensuel_devis']) ?> € / mois</li>
-        <?php endif; ?>
-    </ul>
+    <div class="merci__grille">
+        <article class="merci__carte" aria-labelledby="merci-recap-titre">
+            <h2 class="merci__sous-titre" id="merci-recap-titre">Récapitulatif</h2>
 
-    <h2>Vos objets</h2>
-    <ul>
-        <?php foreach ($lignes as $ligne): ?>
-            <li><?= htmlspecialchars($ligne['nom']) ?> × <?= (int) $ligne['quantite'] ?></li>
-        <?php endforeach; ?>
-    </ul>
+            <dl class="merci__liste">
+                <div class="merci__ligne">
+                    <dt class="merci__terme">Début</dt>
+                    <dd class="merci__valeur"><?= htmlspecialchars($dateAffichee) ?></dd>
+                </div>
 
-    <p><a href="index.php">Retour à l'acceuil</a></p>
+                <div class="merci__ligne">
+                    <dt class="merci__terme">Durée</dt>
+                    <dd class="merci__valeur"><?= (int) $devis['duree_mois'] ?> mois</dd>
+                </div>
+
+                <div class="merci__ligne">
+                    <dt class="merci__terme">Volume estimé</dt>
+                    <dd class="merci__valeur"><?= htmlspecialchars($volumeAffiche) ?> m³</dd>
+                </div>
+
+                <?php if ($devis['box_id'] === null): ?>
+                    <div class="merci__ligne">
+                        <dt class="merci__terme">Box</dt>
+                        <dd class="merci__valeur">Plus de 20 m³, nous vous contacterons directement.</dd>
+                    </div>
+                <?php else: ?>
+                    <div class="merci__ligne">
+                        <dt class="merci__terme">Box recommandée</dt>
+                        <dd class="merci__valeur"><?= htmlspecialchars($devis['box_nom']) ?></dd>
+                    </div>
+
+                    <div class="merci__ligne merci__ligne--prix">
+                        <dt class="merci__terme">Prix</dt>
+                        <dd class="merci__valeur">
+                            <span class="merci__prix"><?= htmlspecialchars($prixAffiche) ?> € / mois</span>
+                        </dd>
+                    </div>
+                <?php endif; ?>
+            </dl>
+        </article>
+
+        <article class="merci__carte merci__carte--objets" aria-labelledby="merci-objets-titre">
+            <h2 class="merci__sous-titre" id="merci-objets-titre">Vos objets</h2>
+
+            <ul class="merci__objets">
+                <?php foreach ($lignes as $ligne): ?>
+                    <li class="merci__objet">
+                        <span class="merci__objet-nom"><?= htmlspecialchars($ligne['nom']) ?></span>
+                        <span class="merci__quantite">× <?= (int) $ligne['quantite'] ?></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </article>
+    </div>
+
+    <div class="merci__actions">
+        <a class="merci__bouton" href="index.php">Retour à l'accueil</a>
+    </div>
+</section>

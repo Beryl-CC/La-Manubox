@@ -2,45 +2,47 @@
 @use '../abstracts/mixins' as *;
 
 .recap {
-    padding: 22px 24px 24px;
+    padding: 20px 24px 22px;
     background: $blanc;
     border: 2px solid $jaune;
     border-radius: $rayon-l;
 
-    &__titre {
-        margin: 0 0 14px;
-        font-size: 19px;
-        font-weight: 800;
-        color: $violet;
+    @include mobile {
+        padding:  16px;
     }
 
-    &__label {
-        margin: 0 0 4px;
-        font-size: 12px;
-        font-weight: 600;
-        color: $violet;
+    &__entete {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px 24px;
+    }
+
+    &__titre {
+        margin: 0 0 2px;
+        font-size: 13px;
+        font-weight: 700;
+        color: $texte-gris;
     }
 
     &__nom {
-        margin: 0 0 8px;
-        font-size: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px;
+        margin: 0;
+        font-size: 25px;
         font-weight: 800;
-        line-height: 1.1;
+        line-height: 1.15;
         color: $violet;
     }
 
-    &__meta {
+    &__actions {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 4px;
-        margin: 0 0 12px;
-        font-size: 13px;
-        color: $texte-doux;
-    }
-
-    &__separateur {
-        color: $texte-gris;
+        gap: 12px 20px;
     }
 
     &__prix {
@@ -48,28 +50,66 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        margin: 0 0 14px;
-        padding: 5px 14px;
+        margin: 0;
+        padding: 6px 16px;
         font-size: 14px;
         font-weight: 800;
     }
 
     &__lien {
-        display: inline-block;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 600;
         color: $violet;
         text-decoration: underline;
-        text-underline-offset: 2px;
+        text-underline-offset: 3px ;
 
         &:hover {
             color: $texte-doux;
         }
 
         &:focus-visible {
-            outline: 3px solid $violet;
+            outline: 3px;
             outline-offset: 2px;
             border-radius: 4px;
         }
     }
+
+    &__corps {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px 28px;
+        margin-top: 16px;
+
+        @include mobile {
+            gap: 16px;
+        }
+    }
+
+    &__resume {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    &__volume {
+        margin: 0;
+        font-size: 25px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: $violet;
+    }
+
+    &__detail {
+        margin: 0;
+        font-size: 14px;
+        color: $texte-doux;
+    }
+
+    &__objets {
+        margin: 2px 0 0;
+        font-size: 13px;
+        color: $texte-gris;
+    }
+
 }
