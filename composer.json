@@ -1,0 +1,15 @@
+{
+    "name": "beryl/la-manubox",
+    "autoload": {
+        "psr-4": {
+            "Box\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Cuvillier--Couvreur Béryl",
+            "email": "beryl.cuvillier@gmail.com"
+        }
+    ],
+    "require": {}
+}

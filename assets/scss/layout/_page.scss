@@ -1,0 +1,15 @@
+@use '../abstracts/variables' as *;
+
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    &__contenu {
+        flex: 1;
+        width: 100%;
+        max-width: $largeur-contenu + 48px;
+        margin: 0 auto;
+        padding: 0 24px 40px;
+    }
+}

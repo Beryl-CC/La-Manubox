@@ -1,0 +1,172 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.merci {
+    margin-top: 40px;
+
+    @include mobile {
+        margin-top: 28px;
+    }
+
+    &__entete {
+        margin-bottom: 24px;
+    }
+
+    &__titre {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1.2;
+        color: $violet;
+
+        @include mobile {
+            font-size: 26px;
+        }
+    }
+
+    &__intro {
+        margin: 8px 0 0;
+        font-size: 15px;
+        color: $texte-doux;
+
+        strong {
+            color: $violet;
+            font-weight: 800;
+        }
+    }
+
+    &__grille {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 24px;
+        align-items: start;
+
+        @include mobile {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
+        }
+    }
+
+    &__carte {
+        padding: 22px 24px 24px;
+        background: $blanc;
+        border: 2px solid $jaune;
+        border-radius: $rayon-l;
+
+        &--objets {
+            background: $fond-carte;
+            border-color: $bordure;
+        }
+
+        @include mobile {
+            padding: 18px 16px;
+        }
+    }
+
+    &__sous-titre {
+        margin: 0 0 14px;
+        font-size: 19px;
+        font-weight: 800;
+        color: $violet;
+    }
+
+    &__liste {
+        margin: 0;
+    }
+
+    &__ligne {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 0;
+        border-bottom: 1px solid $bordure;
+
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        &--prix {
+            align-items: center;
+            padding-top: 12px;
+        }
+    }
+
+    &__terme {
+        flex-shrink: 0;
+        font-size: 13px;
+        color: $texte-gris;
+    }
+
+    &__valeur {
+        margin: 0;
+        text-align: right;
+        font-size: 14px;
+        font-weight: 600;
+        color: $texte-doux;
+    }
+
+    &__prix {
+        @include pastille;
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 16px;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    &__objets {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__objet {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 12px;
+        background: $blanc;
+        border: 1px solid $bordure;
+        border-radius: $rayon-s;
+    }
+
+    &__objet-nom {
+        font-size: 14px;
+        font-weight: 600;
+        color: $violet;
+    }
+
+    &__quantite {
+        flex-shrink: 0;
+        padding: 3px 10px;
+        border-radius: $rayon-pilule;
+        background: $violet-clair;
+        color: $noir;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    &__actions {
+        margin-top: 24px;
+    }
+
+    &__bouton {
+        @include bouton-principal;
+        min-height: 46px;
+        padding: 0 24px;
+        border-radius: $rayon-m;
+        font-size: 14px;
+        text-decoration: none;
+
+        &:focus-visible {
+            outline: 3px solid $violet;
+            outline-offset: 2px;
+        }
+    }
+}
