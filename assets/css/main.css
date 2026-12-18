@@ -99,7 +99,7 @@ h3 {
 .page__contenu {
   flex: 1;
   width: 100%;
-  max-width: 1008px;
+  max-width: 768px;
   margin: 0 auto;
   padding: 0 24px 40px;
 }
@@ -276,6 +276,126 @@ h3 {
   outline: 3px solid #75318E;
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+.resultat {
+  position: sticky;
+  top: 12px;
+  z-index: 5;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: #FFFFFF;
+  border: 2px solid #F0B53F;
+  border-radius: 16px;
+}
+@media (max-width: 700px) {
+  .resultat {
+    padding: 12px 16px;
+  }
+}
+.resultat__titre {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+.resultat__ligne {
+  margin: 0;
+  font-size: 15px;
+}
+.resultat__valeur {
+  color: #75318E;
+  background: linear-gradient(transparent 60%, rgba(240, 181, 63, 0.6) 60%);
+}
+
+.piece {
+  margin-bottom: 16px;
+  padding: 4px 24px;
+  background: #F1EEF4;
+  border: 1px solid #D9D2DE;
+  border-radius: 16px;
+}
+.piece__titre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #75318E;
+  cursor: pointer;
+  list-style: none;
+}
+.piece__titre::-webkit-details-marker {
+  display: none;
+}
+.piece__titre::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2.5px solid #75318E;
+  border-bottom: 2.5px solid #75318E;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.piece[open] .piece__titre::after {
+  transform: rotate(-135deg);
+}
+.piece__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.objet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid #D9D2DE;
+}
+.objet__infos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.objet__nom {
+  font-size: 15px;
+  font-weight: 600;
+  color: #75318E;
+}
+.objet__dimensions {
+  font-size: 12px;
+  color: #5E4F66;
+}
+.objet__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.objet__bouton {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font: 700 20px/1 "Manrope", system-ui, sans-serif;
+  cursor: pointer;
+}
+.objet__bouton--retirer {
+  background: #FFFFFF;
+  border: 1.5px solid #75318E;
+  color: #75318E;
+}
+.objet__bouton--ajouter {
+  background: #D86CFF;
+  border: none;
+  color: #1F1F1F;
+}
+.objet__compteur {
+  min-width: 20px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #75318E;
 }
 
 /*# sourceMappingURL=main.css.map */

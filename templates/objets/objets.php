@@ -2,8 +2,8 @@
     <h1 class="bibliotheque__titre">Bibliothèque d'objets</h1>
 
     <?php foreach ($parPiece as $piece => $liste): ?>
-        <div class="piece">
-            <h2 class="piece__titre"><?= htmlspecialchars(ucfirst($piece)) ?></h2>
+        <details class="piece"<?= array_key_first($parPiece) === $piece ? ' open' : '' ?>>
+            <summary class="piece__titre"><?= htmlspecialchars(ucfirst($piece)) ?></summary>
 
             <ul class="piece__liste">
                 <?php foreach ($liste as $objet): ?>
@@ -14,22 +14,26 @@
                         data-nom="<?= htmlspecialchars($objet['nom']) ?>"
                         data-volume="<?= round($volume, 3) ?>">
 
-                        <span class="objet__nom"><?= htmlspecialchars($objet['nom']) ?></span>
-                        <span class="objet__dimensions">
-                            <?= (int) $objet['longueur_cm'] ?> x
-                            <?= (int) $objet['largeur_cm'] ?> x
-                            <?= (int) $objet['hauteur_cm'] ?> cm
-                        </span>
+                        <div class="objet__infos">
+                            <span class="objet__nom"><?= htmlspecialchars($objet['nom']) ?></span>
+                            <span class="objet__dimensions">
+                                <?= (int) $objet['longueur_cm'] ?> x
+                                <?= (int) $objet['largeur_cm'] ?> x
+                                <?= (int) $objet['hauteur_cm'] ?> cm
+                            </span>
+                        </div>
 
                         <div class="objet__actions">
-                            <button class="objet__bouton objet__bouton--retirer" type="button" data-action="supprimer">-</button>
+                            <button class="objet__bouton objet__bouton--retirer" type="button" data-action="supprimer"
+                                    aria-label="Retirer : <?= htmlspecialchars($objet['nom']) ?>">-</button>
                             <span class="objet__compteur" data-compteur>0</span>
-                            <button class="objet__bouton objet__bouton--ajouter" type="button" data-action="ajouter">+</button>
+                            <button class="objet__bouton objet__bouton--ajouter" type="button" data-action="ajouter"
+                                    aria-label="Ajouter : <?= htmlspecialchars($objet['nom']) ?>">+</button>
                         </div>
                     </li>
                 <?php endforeach; ?>
             </ul>
-        </div>
+        </details>
     <?php endforeach; ?>
 </section>
 

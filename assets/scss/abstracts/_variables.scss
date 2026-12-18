@@ -1,23 +1,24 @@
 // Charte graphique La Manubox
-$violet: #75318E;        // titres et texte
-$violet-clair: #D86CFF;  // boutons
-$jaune: #F0B53F;         // information importante ou complémentaire
+$violet: #75318E;        
+$violet-clair: #D86CFF;  
+$jaune: #F0B53F;        
 $blanc: #FFFFFF;
 $fond-carte: #F9F9FB;
-$noir: #1F1F1F;          // texte sur boutons (contraste)
+$fond-carte-fort: #F1EEF4; 
+$noir: #1F1F1F;          
 
-
+// Tons utilitaires (dérivés de la charte)
 $texte-doux: #4A3A52;
 $texte-gris: #5E4F66;
 $bordure: #E8E4EC;
 $bordure-champ: #D9D2DE;
 
-$police: 'Manrope', system-ui, sans-serif; // provisoire
+$police: 'Manrope', system-ui, sans-serif; 
 
 $rayon-s: 10px;
 $rayon-m: 12px;
 $rayon-l: 16px;
 $rayon-pilule: 20px;
 
-$largeur-contenu: 960px;
+$largeur-contenu: 720px;
 $bp-mobile: 700px;
