@@ -14,7 +14,7 @@ class Box
         $this->pdo = DataBase::connexionPdo();
     }
 
-    public function getBoxVolume(float $volume): ?array
+    public function getBoxVolume(float $volume): array
     {
         $stmt = $this->pdo->prepare(
                 'SELECT * 
@@ -27,7 +27,7 @@ class Box
 
         $box = $stmt->fetch();
 
-        return $box === false ? null : $box;
+        return $box;
     }
 
     public function getAllBox(): array
