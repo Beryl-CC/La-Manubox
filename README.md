@@ -87,24 +87,60 @@ installer. La connexion est gérée par `src/database/database.php`.
 ```
 .
 ├── assets/
-│   ├── scss/             # Sources SCSS
-│   ├── css/              # CSS compilé
-│   └── img/              # Images
+│   ├── css/
+│   │   ├── main.css              # CSS compilé
+│   │   └── main.css.map          # Source map
+│   ├── img/
+│   │   └── lamanu box logo.svg   # Logo
+│   ├── js/
+│   │   └── config.js             # Recap temps réel, cubes et quantités
+│   └── scss/
+│       ├── abstracts/
+│       │   ├── _mixins.scss      # Mixins réutilisables
+│       │   └── _variables.scss   # Charte graphique
+│       ├── base/
+│       │   └── _base.scss        # Styles globaux
+│       ├── layout/
+│       │   ├── _footer.scss
+│       │   ├── _header.scss
+│       │   └── _page.scss
+│       ├── module/
+│       │   ├── _checkout.scss     # Section "Dernière étape"
+│       │   ├── _confirmation.scss # Page de confirmation
+│       │   ├── _cubes.scss        # Carrés de volume
+│       │   ├── _item.scss         # Bibliothèque d'objets
+│       │   ├── _quote.scss        # Formulaire de devis
+│       │   ├── _result.scss       # Ancienne carte résultat
+│       │   └── _summary.scss      # Carte "Ta box"
+│       └── main.scss             # Point d'entrée SCSS
 ├── src/
-│   ├── database/         # Accès à la base de données
-│   ├── Model/            # Classes métier
-│   │   ├── Box.php
-│   │   ├── Objet.php
-│   │   ├── Calculate.php
-│   │   └── Devis.php
-│   └── templates/
-│       └── default.php   # Template de page
-├── config.php            # Configuration de l'application
-├── index.php             # Page d'accueil / configurateur
-├── reelTime.php          # Calcul en temps réel
-├── confirmDevis.php      # Validation du devis
-├── merci.php             # Page de confirmation
-└── composer.json         # Dépendances PHP
+│   ├── controllers/
+│   │   ├── Calculates.php        # Calcul du volume (API JSON)
+│   │   ├── DevisCtrl.php         # Validation et confirmation du devis
+│   │   └── Objet.php             # Chargement de la bibliothèque
+│   ├── database/
+│   │   ├── database.php          # Connexion PDO SQLite
+│   │   ├── database.sqbpro       # Projet SQLiteStudio
+│   │   ├── database.sqlite       # Base de données
+│   │   └── library.sql           # Script de création / données
+│   ├── models/
+│   │   ├── Box.php               # Box et capacités
+│   │   ├── Calculate.php         # Calcul du volume
+│   │   ├── Devis.php             # Enregistrement des devis
+│   │   └── Objets.php            # Catalogue d'objets
+│   └── utils/
+│       └── ViewsUtil.php         # Rendu des vues
+├── templates/
+│   ├── default.php               # Layout commun (header / footer)
+│   ├── items/
+│   │   └── items.php             # Bibliothèque + recap "Ta box" + formulaire
+│   └── quote/
+│       └── confirmation.php      # Page de remerciement / récapitulatif
+├── composer.json                 # Dépendances PHP
+├── composer.lock
+├── config.php                    # Configuration de l'application
+├── index.php                     # Point d'entrée / routeur
+└── README.md
 ```
 
 ## Équipe
