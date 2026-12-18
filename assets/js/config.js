@@ -1,10 +1,36 @@
 const chargement = {};
 
+const recap = {
+    volume: document.querySelector('[data-volume-total]'),
+    boxNom: document.querySelector('[data-box-nom]'),
+    boxPrix: document.querySelector('[data-box-prix]'),
+    nbObjets: document.querySelector('[data-nb-objets]'),
+    nbObjetsLibelle: document.querySelector('[data-nb-objets-libelle]')
+};
+
 function afficherCompteurs() {
     document.querySelectorAll('li[data-id]').forEach(li => {
         const id = li.dataset.id;
         li.querySelector('[data-compteur]').textContent = chargement[id] || 0;
     });
+}
+
+function formaterVolume(valeur) {
+    return Number(valeur).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+}
+
+function afficherRecap(volume, boxNom, prix) {
+    if (!recap.volume) {
+        return;
+    }
+
+    const totalObjets = Object.values(chargement).reduce((total, quantite) => total + quantite, 0);
+
+    recap.volume.textContent = formaterVolume(volume);
+    recap.boxNom.textContent = boxNom;
+    recap.boxPrix.textContent = prix;
+    recap.nbObjets.textContent = totalObjets;
+    recap.nbObjetsLibelle.textContent = totalObjets > 1 ? 'objets' : 'objet';
 }
 
 async function mettreAJour() {
@@ -18,9 +44,7 @@ async function mettreAJour() {
     document.querySelector('[data-objets]').value = JSON.stringify(lignes);
 
     if (lignes.length === 0) {
-        document.querySelector('[data-volume-total]').textContent = '0';
-        document.querySelector('[data-box-nom]').textContent = '-';
-        document.querySelector('[data-box-prix]').textContent = '-';
+        afficherRecap(0, '-', '-');
         return;
     }
 
@@ -31,9 +55,11 @@ async function mettreAJour() {
     });
     const resultat = await reponse.json();
 
-    document.querySelector('[data-volume-total]').textContent = resultat.volume;
-    document.querySelector('[data-box-nom]').textContent = resultat.box ? resultat.box.nom : 'Contactez-nous';
-    document.querySelector('[data-box-prix]').textContent = resultat.box ? resultat.box.prix_mensuel : '-';
+    afficherRecap(
+        resultat.volume,
+        resultat.box ? resultat.box.nom : 'Contactez-nous',
+        resultat.box ? resultat.box.prix_mensuel : '-'
+    );
 }
 
 document.querySelectorAll('li[data-id] button').forEach(bouton => {

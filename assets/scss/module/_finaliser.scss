@@ -1,0 +1,40 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.finaliser {
+    margin-top: 40px;
+
+    &__titre {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1.2;
+        color: $violet;
+    }
+
+    &__intro {
+        margin: 8px 0 24px;
+        font-size: 15px;
+        color: $texte-doux;
+    }
+
+    &__grille {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 28px;
+        align-items: start;
+
+        @media (max-width: 860px) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 20px;
+        }
+    }
+
+    @include mobile {
+        margin-top: 32px;
+
+        &__titre {
+            font-size: 26px;
+        }
+    }
+}

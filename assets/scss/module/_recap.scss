@@ -1,0 +1,75 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.recap {
+    padding: 22px 24px 24px;
+    background: $blanc;
+    border: 2px solid $jaune;
+    border-radius: $rayon-l;
+
+    &__titre {
+        margin: 0 0 14px;
+        font-size: 19px;
+        font-weight: 800;
+        color: $violet;
+    }
+
+    &__label {
+        margin: 0 0 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: $violet;
+    }
+
+    &__nom {
+        margin: 0 0 8px;
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: $violet;
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        margin: 0 0 12px;
+        font-size: 13px;
+        color: $texte-doux;
+    }
+
+    &__separateur {
+        color: $texte-gris;
+    }
+
+    &__prix {
+        @include pastille;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0 0 14px;
+        padding: 5px 14px;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    &__lien {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        color: $violet;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover {
+            color: $texte-doux;
+        }
+
+        &:focus-visible {
+            outline: 3px solid $violet;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+    }
+}

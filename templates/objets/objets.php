@@ -1,4 +1,4 @@
-<section class="bibliotheque">
+<section class="bibliotheque" id="bibliotheque">
     <h1 class="bibliotheque__titre">Bibliothèque d'objets</h1>
 
     <?php foreach ($parPiece as $piece => $liste): ?>
@@ -33,52 +33,56 @@
     <?php endforeach; ?>
 </section>
 
-<section class="resultat">
-    <h2 class="resultat__titre">Votre box</h2>
+<section class="finaliser" aria-labelledby="finaliser-titre">
+    <h2 class="finaliser__titre" id="finaliser-titre">Dernière étape</h2>
+    <p class="finaliser__intro">Dis-nous qui tu es et quand tu veux commencer.</p>
 
-    <p class="resultat__ligne">
-        Volume total : <strong class="resultat__valeur" data-volume-total>0</strong> m³
-    </p>
-    <p class="resultat__ligne">
-        Box recommandée : <strong class="resultat__valeur" data-box-nom>-</strong>
-    </p>
-    <p class="resultat__ligne">
-        Prix : <strong class="resultat__valeur" data-box-prix>-</strong> € / mois
-    </p>
-</section>
+    <div class="finaliser__grille">
+        <form class="devis" method="post" action="index.php?page=devis">
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
+            <input type="hidden" name="objets" data-objets value="[]">
 
-<section class="devis">
-    <h2 class="devis__titre">Demande de devis</h2>
+            <div class="devis__champ">
+                <label class="devis__label" for="nom">Nom</label>
+                <input class="devis__input" type="text" id="nom" name="nom" required>
+            </div>
 
-    <form class="devis__formulaire" method="post" action="index.php?page=devis">
-        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
-        <input type="hidden" name="objets" data-objets value="[]">
+            <div class="devis__champ">
+                <label class="devis__label" for="email">Email</label>
+                <input class="devis__input" type="email" id="email" name="email" required>
+            </div>
 
-        <div class="devis__champ">
-            <label class="devis__label" for="nom">Nom</label>
-            <input class="devis__input" type="text" id="nom" name="nom" required>
-        </div>
+            <div class="devis__champ">
+                <label class="devis__label" for="telephone">Téléphone</label>
+                <input class="devis__input" type="tel" id="telephone" name="telephone">
+            </div>
 
-        <div class="devis__champ">
-            <label class="devis__label" for="email">Email</label>
-            <input class="devis__input" type="email" id="email" name="email" required>
-        </div>
+            <div class="devis__champ">
+                <label class="devis__label" for="date_debut">Date de début</label>
+                <input class="devis__input" type="date" id="date_debut" name="date_debut" required>
+            </div>
 
-        <div class="devis__champ">
-            <label class="devis__label" for="telephone">Téléphone</label>
-            <input class="devis__input" type="tel" id="telephone" name="telephone">
-        </div>
+            <div class="devis__champ">
+                <label class="devis__label" for="duree_mois">Durée estimée (en mois)</label>
+                <input class="devis__input" type="number" id="duree_mois" name="duree_mois" min="1" max="60" value="3" required>
+            </div>
 
-        <div class="devis__champ">
-            <label class="devis__label" for="date_debut">Date de début</label>
-            <input class="devis__input" type="date" id="date_debut" name="date_debut" required>
-        </div>
+            <button class="devis__bouton" type="submit">Envoyer ma demande</button>
+        </form>
 
-        <div class="devis__champ">
-            <label class="devis__label" for="duree_mois">Durée estimée (en mois)</label>
-            <input class="devis__input" type="number" id="duree_mois" name="duree_mois" min="1" max="60" value="3" required>
-        </div>
-
-        <button class="devis__bouton" type="submit">Envoyer ma demande</button>
-    </form>
+        <aside class="recap" aria-labelledby="recap-titre">
+            <h3 class="recap__titre" id="recap-titre">Ta box</h3>
+            <p class="recap__label">Box choisie</p>
+            <p class="recap__nom" data-box-nom>-</p>
+            <p class="recap__meta">
+                <span data-volume-total>0</span> m³
+                <span class="recap__separateur" aria-hidden="true">·</span>
+                <span data-nb-objets>0</span> <span data-nb-objets-libelle>objet</span>
+            </p>
+            <p class="recap__prix">
+                <span data-box-prix>-</span> € / mois
+            </p>
+            <a class="recap__lien" href="#bibliotheque">Modifier mes objets</a>
+        </aside>
+    </div>
 </section>

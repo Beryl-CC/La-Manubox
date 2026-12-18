@@ -1,0 +1,22 @@
+@use '../abstracts/variables' as *;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: $police;
+    color: $texte-doux;
+    background: $blanc;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    color: $violet;
+}
