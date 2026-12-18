@@ -1,0 +1,60 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.devis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+    padding: 28px 24px 24px;
+    background: $fond-carte;
+    border-radius: $rayon-l;
+
+    @include mobile {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px 16px;
+    }
+
+    &__champ {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    &__label {
+        font-size: 13px;
+        font-weight: 700;
+        color: $violet;
+    }
+
+    &__input {
+        width: 100%;
+        height: 46px;
+        padding: 0 14px;
+        border: 1px solid $bordure-champ;
+        border-radius: $rayon-m;
+        background: $blanc;
+        font: 500 15px $police;
+        color: $noir;
+
+        &:focus-visible {
+            outline: 3px solid $violet;
+            outline-offset: 2px;
+        }
+    }
+
+    &__bouton {
+        @include bouton-principal;
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 48px;
+        margin-top: 4px;
+        border-radius: $rayon-m;
+        font-size: 15px;
+
+        &:focus-visible {
+            outline: 3px solid $violet;
+            outline-offset: 2px;
+        }
+    }
+}

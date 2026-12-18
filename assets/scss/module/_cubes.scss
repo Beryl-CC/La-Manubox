@@ -1,0 +1,47 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.cubes {
+    margin-top: 0;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__grille {
+        display: grid;
+        grid-template-columns: repeat(5, 34px);
+        gap: 6px;
+
+        @include mobile {
+            grid-template-columns: repeat(5, 26px);
+            gap: 5px;
+        }
+    }
+
+    &__legende {
+        margin: 0;
+        font-size: 12px;
+        color: $texte-gris;
+    }
+}
+
+.cube {
+    aspect-ratio: 1;
+    border: 1.5px solid $bordure-champ;
+    border-radius: 6px;
+    background: $blanc;
+    transition:  background 0.2s;
+
+    &--plein {
+        background: $violet;
+        border-color: $violet;
+    }
+
+
+    &--partiel {
+        border-color: $violet;
+        background: linear-gradient(90deg, $violet var(--remplissage, 0%), $blanc var(--remplissage, 0%));
+    }
+    
+}

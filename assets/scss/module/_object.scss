@@ -1,0 +1,106 @@
+@use '../abstracts/variables' as *;
+
+.piece {
+    margin-bottom: 16px;
+    padding: 4px 24px;
+    background: $fond-carte-fort;
+    border: 1px solid $bordure-champ;
+    border-radius: $rayon-l;
+
+    &__titre {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 0;
+        font-size: 17px;
+        font-weight: 700;
+        color: $violet;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::after {
+            content: '';
+            width: 9px;
+            height: 9px;
+            border-right: 2.5px solid $violet;
+            border-bottom: 2.5px solid $violet;
+            transform: rotate(45deg);
+            transition: transform 0.2s;
+        }
+    }
+
+    &[open] &__titre::after {
+        transform: rotate(-135deg);
+    }
+
+    &__liste {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+}
+
+.objet {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid $bordure-champ;
+
+    &__infos {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    &__nom {
+        font-size: 15px;
+        font-weight: 600;
+        color: $violet;
+    }
+
+    &__dimensions {
+        font-size: 12px;
+        color: $texte-gris;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__bouton {
+        width: 44px;
+        height: 44px;
+        border-radius: $rayon-m;
+        font: 700 20px/1 $police;
+        cursor: pointer;
+
+        &--retirer {
+            background: $blanc;
+            border: 1.5px solid $violet;
+            color: $violet;
+        }
+
+        &--ajouter {
+            background: $violet-clair;
+            border: none;
+            color: $noir;
+        }
+    }
+
+    &__compteur {
+        min-width: 20px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: $violet;
+    }
+}

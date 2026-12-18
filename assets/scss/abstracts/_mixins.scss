@@ -1,0 +1,36 @@
+@use 'variables' as *;
+
+@mixin mobile {
+    @media(max-width: $bp-mobile) {
+        @content
+    }
+}
+
+@mixin bouton-principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border: none;
+    border-radius: $rayon-m;
+    background: $violet-clair;
+    color: $noir;
+    font: 700 14px $police;
+    cursor: pointer;
+
+    &:hover {
+        filter: brightness(0.95);
+    }
+
+}
+
+@mixin pastille {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: $rayon-pilule;
+    background: $jaune;
+    color: $noir;
+    font-size: 13px;
+    font-weight: 700;
+}
